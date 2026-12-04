@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <meta name="author" content="MY-GPT NET">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ page.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | escape }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "inLanguage": "zh-CN",
+    "dateModified": "2026-12-04",
+    "isAccessibleForFree": true,
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }},
+    "author": {
+      "@type": "Organization",
+      "name": "MY-GPT NET"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
+        <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+        <span class="badge">非 OpenAI 官方</span>
+      </div>
+      <p class="disclosure">本指南由 MY-GPT NET（my-gpt.net）维护，我们与文中推荐的服务存在利益关系；非 OpenAI 官方。</p>
+      <nav class="site-nav" aria-label="本指南">
+        {% for item in site.nav %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="sheet">
+    {% if page.url != "/" %}
+      <nav class="crumb" aria-label="面包屑">
+        <a href="{{ '/' | relative_url }}">指南</a>
+        <span aria-hidden="true"> / </span>
+        <span>{{ page.crumb | default: page.title | escape }}</span>
+      </nav>
+    {% endif %}
+    <p class="updated">最近更新：2026-12</p>
+    <article class="article">
+      {{ content }}
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="disclosure">本指南由 MY-GPT NET（my-gpt.net）维护，我们与文中推荐的服务存在利益关系；非 OpenAI 官方。</p>
+      <p>最近更新：2026-12。人民币标价、订单状态和退款条件以 my-gpt.net 的下单页与服务条款为准。方案内容、用量、支持地区和官方账单以 OpenAI 帮助中心以及账号内的显示为准。</p>
+      <ul class="footer-nav">
+        {% for item in site.nav %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

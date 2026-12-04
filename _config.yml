@@ -1,0 +1,50 @@
+title: ChatGPT代充指南
+description: 国内读者的 ChatGPT 与 Codex 充值说明。非 OpenAI 官方。
+url: https://tanjump.github.io
+baseurl: /chatgpt-daichong-guide
+lang: zh-CN
+timezone: Asia/Shanghai
+markdown: kramdown
+permalink: pretty
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: false
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+      last_modified_at: 2026-12-04
+
+nav:
+  - title: 指南
+    url: /
+  - title: 充值流程
+    url: /plus-pro-go/
+  - title: Codex
+    url: /codex/
+  - title: 报错排查
+    url: /troubleshooting/
+  - title: 怎样选平台
+    url: /daichong-pingtai/
+  - title: FAQ
+    url: /faq/
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules
